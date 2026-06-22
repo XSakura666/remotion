@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>夏季摄影大赛</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0a0a0a;
+      font-family: 'Noto Sans SC', sans-serif;
+      padding: 20px;
+    }
+
+    .poster {
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+      aspect-ratio: 3/4;
+      background: linear-gradient(135deg, #FF6B35 0%, #FF8E53 50%, #FFA726 100%);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 40px 80px rgba(255, 107, 53, 0.4);
+    }
+
+    .poster::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(255,255,255,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.1) 0%, transparent 40%);
+      pointer-events: none;
+    }
+
+    .noise {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      opacity: 0.08;
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 32px;
+      text-align: center;
+      color: white;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .badge::before {
+      content: '📷';
+      font-size: 16px;
+    }
+
+    .title {
+      font-size: clamp(48px, 12vw, 72px);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 8px;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+
+    .title-accent {
+      color: #FFE082;
+      display: block;
+    }
+
+    .subtitle {
+      font-size: clamp(18px, 4vw, 24px);
+      font-weight: 400;
+      opacity: 0.95;
+      margin-bottom: 40px;
+      letter-spacing: 8px;
+    }
+
+    .divider {
+      width: 60px;
+      height: 4px;
+      background: white;
+      border-radius: 2px;
+      margin: 0 auto 40px;
+    }
+
+    .description {
+      font-size: clamp(14px, 3vw, 16px);
+      line-height: 1.8;
+      opacity: 0.9;
+      max-width: 320px;
+      margin-bottom: 40px;
+    }
+
+    .info-box {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 16px;
+      padding: 24px 32px;
+      margin-bottom: 32px;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
+
+    .info-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .info-icon {
+      width: 32px;
+      height: 32px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .info-label {
+      opacity: 0.8;
+    }
+
+    .info-value {
+      font-weight: 700;
+    }
+
+    .cta {
+      background: white;
+      color: #FF6B35;
+      font-size: 18px;
+      font-weight: 900;
+      padding: 16px 48px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+      margin-top: auto;
+    }
+
+    .cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    }
+
+    .corner-decor {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border: 3px solid rgba(255,255,255,0.15);
+    }
+
+    .corner-decor.top-left {
+      top: 20px;
+      left: 20px;
+      border-right: none;
+      border-bottom: none;
+      border-top-left-radius: 16px;
+    }
+
+    .corner-decor.top-right {
+      top: 20px;
+      right: 20px;
+      border-left: none;
+      border-bottom: none;
+      border-top-right-radius: 16px;
+    }
+
+    .corner-decor.bottom-left {
+      bottom: 20px;
+      left: 20px;
+      border-right: none;
+      border-top: none;
+      border-bottom-left-radius: 16px;
+    }
+
+    .corner-decor.bottom-right {
+      bottom: 20px;
+      right: 20px;
+      border-left: none;
+      border-top: none;
+      border-bottom-right-radius: 16px;
+    }
+
+    .floating-element {
+      position: absolute;
+      font-size: 40px;
+      opacity: 0.3;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .floating-element:nth-child(1) { top: 15%; left: 8%; animation-delay: 0s; }
+    .floating-element:nth-child(2) { top: 25%; right: 10%; animation-delay: 1s; }
+    .floating-element:nth-child(3) { bottom: 20%; left: 12%; animation-delay: 2s; }
+    .floating-element:nth-child(4) { bottom: 30%; right: 8%; animation-delay: 3s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(5deg); }
+    }
+
+    @media (max-width: 480px) {
+      .content {
+        padding: 32px 24px;
+      }
+      .info-box {
+        padding: 20px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="poster">
+    <div class="noise"></div>
+    <div class="corner-decor top-left"></div>
+    <div class="corner-decor top-right"></div>
+    <div class="corner-decor bottom-left"></div>
+    <div class="corner-decor bottom-right"></div>
+    <span class="floating-element">☀️</span>
+    <span class="floating-element">🌊</span>
+    <span class="floating-element">📸</span>
+    <span class="floating-element">🏖️</span>
+    
+    <div class="content">
+      <div class="badge">Summer Photography</div>
+      <h1 class="title">
+        夏季
+        <span class="title-accent">摄影大赛</span>
+      </h1>
+      <p class="subtitle">定格夏日 · 捕捉青春</p>
+      <div class="divider"></div>
+      <p class="description">
+        用镜头记录夏日的每一刻<br>
+        阳光、蝉鸣、西瓜、冰激凌……<br>
+        都是你的创作素材
+      </p>
+      <div class="info-box">
+        <div class="info-item">
+          <div class="info-icon">📅</div>
+          <div>
+            <div class="info-label">投稿截止</div>
+            <div class="info-value">2026年6月24日 18:00</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">🏆</div>
+          <div>
+            <div class="info-label">赛事奖励</div>
+            <div class="info-value">丰厚奖品等你拿</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📧</div>
+          <div>
+            <div class="info-label">投稿邮箱</div>
+            <div class="info-value">待定</div>
+          </div>
+        </div>
+      </div>
+      <button class="cta">立即投稿</button>
+    </div>
+  </div>
+</body>
+</html>
